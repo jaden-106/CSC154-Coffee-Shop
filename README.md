@@ -17,25 +17,6 @@ paper ordering process. It demonstrates three roles:
   Visual Studio with a modern C++ toolset).
 - No third-party libraries are required.
 
-## Compile and run
-
-### Windows using MinGW g++
-Open PowerShell or Command Prompt in the project folder:
-
-```powershell
-g++ -std=c++11 -Wall -Wextra -pedantic main.cpp -o coffee_shop.exe
-.\coffee_shop.exe
-```
-
-### macOS or Linux
-```bash
-g++ -std=c++11 -Wall -Wextra -pedantic main.cpp -o coffee_shop
-./coffee_shop
-```
-
-### Visual Studio
-Create a Console App project, add `main.cpp`, then build and run.
-
 ## Example workflow
 1. Select Customer, view the menu, then place an order using item numbers such
    as `1,2`.
@@ -53,8 +34,6 @@ Create a Console App project, add `main.cpp`, then build and run.
 - `main.cpp` — C++ console prototype
 - `README.md` — project overview and compile/run instructions
 - `TEST_PLAN.md` — five test cases and a test execution record
-- `AGILE_RETROSPECTIVE.md` — final reflection in Markdown
-- `Agile_Retrospective.docx` — editable Word version of the reflection
 
 ## Testing
 Run the five cases in `TEST_PLAN.md` and record your actual results before
