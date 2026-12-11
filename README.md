@@ -24,12 +24,6 @@ paper ordering process. It demonstrates three roles:
 3. View the queue and mark the order number as completed.
 4. Select Manager to add, edit, or remove menu items.
 
-## Current limitations
-- Orders and menu changes are stored in memory and reset when the program exits.
-- The prototype does not process payments or authenticate users.
-- Inventory tracking, delivery, and a graphical/mobile interface are not included.
-- Role selection demonstrates the workflows; it is not secure role-based access.
-
 ## Project files
 - `main.cpp` — C++ console prototype
 - `README.md` — project overview and compile/run instructions
@@ -38,3 +32,13 @@ paper ordering process. It demonstrates three roles:
 ## Testing
 Run the five cases in `TEST_PLAN.md` and record your actual results before
 submitting.
+
+## Project Features
+- Customer ordering system
+- Barista order queue
+- Order completion tracking
+- Manager menu management
+- Input validation and error handling
+
+## Project Limitations
+This is a console-based prototype. Orders and menu changes are stored in memory and reset when the program closes. Payment processing and customer accounts are not included.
