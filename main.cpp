@@ -231,14 +231,31 @@ public:
     }
 
     void customerMenu() {
+        cout << "\nWelcome to the Campus Coffee Shop!\n";
+        cout << "You can browse our menu or place an order below.\n";
+        
         while (true) {
-            cout << "\\n--- CUSTOMER ---\\n1. View menu\\n2. Place order\\n0. Return\\n";
+            cout << "\n--- CUSTOMER MENU ---\n";
+            cout << "1. View available drinks and prices\n";
+            cout << "2. Place a coffee shop order\n";
+            cout << "0. Return to main menu\n";
+            
             int choice;
             if (!readInteger("Choose an option: ", choice)) continue;
-            if (choice == 1) showMenu();
-            else if (choice == 2) placeOrder();
-            else if (choice == 0) return;
-            else cout << "Invalid choice. Enter 1, 2, or 0.\\n";
+            
+            if (choice == 1) {
+                showMenu();
+            }
+            else if (choice == 2) {
+                placeOrder();
+            }
+            else if (choice == 0) {
+                cout << "Returning to the main menu...\n";
+                return;
+            }
+            else {
+                cout << "Invalid choice. Enter 1, 2, or 0.\\n";
+            }
         }
     }
 
