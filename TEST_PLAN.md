@@ -16,9 +16,9 @@ confirming that it matches the expected result.
 
 | ID | Actual result | Pass/Fail | Notes |
 |---|---|---|---|
-| TC-01 | __________________ | ______ | __________________ |
-| TC-02 | __________________ | ______ | __________________ |
-| TC-03 | __________________ | ______ | __________________ |
-| TC-04 | __________________ | ______ | __________________ |
-| TC-05 | __________________ | ______ | __________________ |
+| TC-01 | Both drinks ordered but as separate totals. | Pass | Need to create a code that allows the customer to choose whether to keep ordering or stop ordering. |
+| TC-02 | Invalid selection message appears. | Pass | The order was not created. |
+| TC-03 | Invalid input message appears asking the user to enter a number. | Pass | The program has not crashed after the message was displayed. |
+| TC-04 | A message is displayed saying the order is complete. | Pass | The program accepts the order number and marks that order as completed. |
+| TC-05 | A message appears saying the price is invalid. | Pass | The program did not accept "free" as a price and the item was not added to the menu. |
 
