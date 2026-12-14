@@ -83,47 +83,72 @@ public:
     }
 
     void placeOrder() {
-        if (menu.empty()) {
-            cout << "Sorry, there are no menu items available.\\n";
-            return;
-        }
+    if (menu.empty()) {
+        cout << "Sorry, there are no menu items available.\n";
+        return;
+    }
+
+    vector<MenuItem> selected;
+    int choice;
+
+    while (true) {
         showMenu();
-        cout << "Enter menu item number(s), separated by commas (0 to cancel): ";
-        string line;
-        getline(cin, line);
-        if (line == "0") {
-            cout << "Order cancelled.\\n";
-            return;
+
+        if (!readInteger("Enter a drink number (0 to finish): ", choice)) {
+            continue;
         }
 
-        vector<MenuItem> selected;
-        string token;
-        stringstream parser(line);
-        bool valid = true;
-        while (getline(parser, token, ',')) {
-            stringstream numberStream(token);
-            int choice;
-            char extra;
-            if (!(numberStream >> choice) || (numberStream >> extra) ||
-                choice < 1 || choice > static_cast<int>(menu.size())) {
-                valid = false;
+        if (choice == 0) {
+            if (selected.empty()) {
+                cout << "Order cancelled. No drinks were selected.\n";
+                return;
+            }
+            break;
+        }
+
+        if (choice < 1 || choice > static_cast<int>(menu.size())) {
+            cout << "Invalid drink selection. Please try again.\n";
+            continue;
+        }
+
+        selected.push_back(menu[choice - 1]);
+
+        cout << menu[choice - 1].name << " added to your order!\n";
+
+        int continueChoice;
+
+        while (true) {
+            cout << "\nWould you like to order another drink?\n";
+            cout << "1. Yes, continue ordering\n";
+            cout << "2. No, finish my order\n";
+
+            if (!readInteger("Choose an option: ", continueChoice)) {
+                continue;
+            }
+
+            if (continueChoice == 1 || continueChoice == 2) {
                 break;
             }
-            selected.push_back(menu[choice - 1]);
+
+            cout << "Invalid choice. Enter 1 or 2.\n";
         }
 
-        if (!valid || selected.empty()) {
-            cout << "Invalid selection. No order was placed.\\n";
-            return;
+        if (continueChoice == 2) {
+            break;
         }
-
-        Order order{nextOrderNumber, selected, "Pending"};
-        orders.push_back(order);
-        cout << "\\nOrder #" << nextOrderNumber << " submitted successfully!\\n";
-        cout << "Order total: $" << fixed << setprecision(2) << order.total() << "\\n";
-        cout << "Your order is now in the barista queue.\\n";
-        ++nextOrderNumber;
     }
+
+    Order order{nextOrderNumber, selected, "Pending"};
+    orders.push_back(order);
+
+    cout << "\nYour order has been placed!\n";
+    cout << "Order #" << nextOrderNumber << " submitted successfully!\n";
+    cout << "Order total: $" << fixed << setprecision(2)
+         << order.total() << "\n";
+    cout << "Your order is now in the barista queue.\n";
+
+    ++nextOrderNumber;
+}
 
     void viewOrders() const {
         cout << "\\n--- BARISTA ORDER QUEUE ---\\n";
