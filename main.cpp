@@ -56,7 +56,7 @@ private:
         stringstream input(line);
         char extra;
         if (!(input >> value) || (input >> extra) || value <= 0.0) {
-            cout << "Invalid price. Enter a number greater than zero.\\n";
+            cout << "Invalid price. Enter a number greater than zero.\n";
             return false;
         }
         return true;
@@ -71,14 +71,14 @@ public:
     }
 
     void showMenu() const {
-        cout << "\\n--- COFFEE SHOP MENU ---\\n";
+        cout << "\n--- COFFEE SHOP MENU ---\n";
         if (menu.empty()) {
-            cout << "The menu is currently empty.\\n";
+            cout << "The menu is currently empty.\n";
             return;
         }
         for (size_t i = 0; i < menu.size(); ++i) {
             cout << i + 1 << ". " << menu[i].name << " - $"
-                 << fixed << setprecision(2) << menu[i].price << "\\n";
+                 << fixed << setprecision(2) << menu[i].price << "\n";
         }
     }
 
@@ -151,9 +151,9 @@ public:
 }
 
     void viewOrders() const {
-        cout << "\\n--- BARISTA ORDER QUEUE ---\\n";
+        cout << "\n--- BARISTA ORDER QUEUE ---\n";
         if (orders.empty()) {
-            cout << "There are no orders yet.\\n";
+            cout << "There are no orders yet.\n";
             return;
         }
         for (const Order& order : orders) {
@@ -163,7 +163,7 @@ public:
                 if (i + 1 < order.items.size()) cout << ", ";
             }
             cout << " | $" << fixed << setprecision(2) << order.total()
-                 << " | " << order.status << "\\n";
+                 << " | " << order.status << "\n";
         }
     }
 
@@ -173,7 +173,7 @@ public:
             if (order.status == "Pending") pendingExists = true;
 
         if (!pendingExists) {
-            cout << "There are no pending orders to complete.\\n";
+            cout << "There are no pending orders to complete.\n";
             return;
         }
 
@@ -184,15 +184,15 @@ public:
         for (Order& order : orders) {
             if (order.number == number) {
                 if (order.status == "Completed")
-                    cout << "That order is already completed.\\n";
+                    cout << "That order is already completed.\n";
                 else {
                     order.status = "Completed";
-                    cout << "Order #" << number << " marked as Completed.\\n";
+                    cout << "Order #" << number << " marked as Completed.\n";
                 }
                 return;
             }
         }
-        cout << "Order number not found.\\n";
+        cout << "Order number not found.\n";
     }
 
     void addMenuItem() {
@@ -200,25 +200,25 @@ public:
         string name;
         getline(cin, name);
         if (name.empty()) {
-            cout << "Item name cannot be blank.\\n";
+            cout << "Item name cannot be blank.\n";
             return;
         }
         double price;
         if (!readPrice("Enter the item price: $", price)) return;
         menu.push_back({name, price});
-        cout << name << " added to the menu.\\n";
+        cout << name << " added to the menu.\n";
     }
 
     void editMenuItem() {
         if (menu.empty()) {
-            cout << "There are no menu items to edit.\\n";
+            cout << "There are no menu items to edit.\n";
             return;
         }
         showMenu();
         int choice;
         if (!readInteger("Enter the menu item number to edit: ", choice)) return;
         if (choice < 1 || choice > static_cast<int>(menu.size())) {
-            cout << "Invalid menu item number.\\n";
+            cout << "Invalid menu item number.\n";
             return;
         }
 
@@ -235,30 +235,30 @@ public:
             double price;
             char extra;
             if (!(input >> price) || (input >> extra) || price <= 0.0) {
-                cout << "Invalid price. No changes were made.\\n";
+                cout << "Invalid price. No changes were made.\n";
                 return;
             }
             item.price = price;
         }
         if (!name.empty()) item.name = name;
-        cout << "Menu item updated.\\n";
+        cout << "Menu item updated.\n";
     }
 
     void removeMenuItem() {
         if (menu.empty()) {
-            cout << "There are no menu items to remove.\\n";
+            cout << "There are no menu items to remove.\n";
             return;
         }
         showMenu();
         int choice;
         if (!readInteger("Enter the menu item number to remove: ", choice)) return;
         if (choice < 1 || choice > static_cast<int>(menu.size())) {
-            cout << "Invalid menu item number.\\n";
+            cout << "Invalid menu item number.\n";
             return;
         }
         string removed = menu[choice - 1].name;
         menu.erase(menu.begin() + (choice - 1));
-        cout << removed << " removed from the menu.\\n";
+        cout << removed << " removed from the menu.\n";
     }
 
     void customerMenu() {
@@ -285,7 +285,7 @@ public:
                 return;
             }
             else {
-                cout << "Invalid choice. Enter 1, 2, or 0.\\n";
+                cout << "Invalid choice. Enter 1, 2, or 0.\n";
             }
         }
     }
@@ -357,19 +357,19 @@ public:
 }
 
     void run() {
-        cout << "Welcome to the Campus Coffee Shop Ordering System!\\n";
+        cout << "Welcome to the Campus Coffee Shop Ordering System!";
         while (true) {
-            cout << "\\n========== MAIN MENU ==========\\n"
-                 << "1. Customer\\n2. Barista\\n3. Manager\\n0. Exit\\n";
+            cout << "========== MAIN MENU =========="
+                 << "| 1. Customer | 2. Barista | 3. Manager | 0. Exit |";
             int choice;
             if (!readInteger("Select your role: ", choice)) continue;
             if (choice == 1) customerMenu();
             else if (choice == 2) baristaMenu();
             else if (choice == 3) managerMenu();
             else if (choice == 0) {
-                cout << "Thank you for using the system. Goodbye!\\n";
+                cout << "Thank you for using the system. Goodbye!";
                 break;
-            } else cout << "Invalid choice. Enter 1, 2, 3, or 0.\\n";
+            } else cout << "Invalid choice. Enter 1, 2, 3, or 0.";
         }
     }
 };
