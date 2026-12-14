@@ -31,17 +31,23 @@ private:
 
     // Reads a whole line and converts it to an integer safely.
     bool readInteger(const string& prompt, int& value) {
-        cout << prompt;
-        string line;
-        getline(cin, line);
-        stringstream input(line);
-        char extra;
-        if (!(input >> value) || (input >> extra)) {
-            cout << "Invalid input. Please enter a whole number.\\n";
-            return false;
-        }
-        return true;
+    cout << prompt;
+
+    string line;
+    if (!getline(cin, line)) {
+        return false;
     }
+
+    stringstream input(line);
+    char extra;
+
+    if (!(input >> value) || (input >> extra)) {
+        cout << "Invalid input. Please enter a valid whole number.\n";
+        return false;
+    }
+
+    return true;
+}
 
     bool readPrice(const string& prompt, double& value) {
         cout << prompt;
