@@ -289,19 +289,41 @@ public:
     }
 
     void managerMenu() {
-        while (true) {
-            cout << "\\n--- MANAGER ---\\n1. View menu\\n2. Add item\\n"
-                 << "3. Edit item\\n4. Remove item\\n0. Return\\n";
-            int choice;
-            if (!readInteger("Choose an option: ", choice)) continue;
-            if (choice == 1) showMenu();
-            else if (choice == 2) addMenuItem();
-            else if (choice == 3) editMenuItem();
-            else if (choice == 4) removeMenuItem();
-            else if (choice == 0) return;
-            else cout << "Invalid choice. Enter 1, 2, 3, 4, or 0.\\n";
+    cout << "\nWelcome to the Manager Control Panel!\n";
+    cout << "Here you can manage the coffee shop menu.\n";
+
+    while (true) {
+        cout << "\n--- MANAGER MENU ---\n";
+        cout << "1. View current menu\n";
+        cout << "2. Add a new menu item\n";
+        cout << "3. Edit an existing menu item\n";
+        cout << "4. Remove a menu item\n";
+        cout << "0. Return to main menu\n";
+
+        int choice;
+        if (!readInteger("Choose an option: ", choice)) continue;
+
+        if (choice == 1) {
+            showMenu();
+        }
+        else if (choice == 2) {
+            addMenuItem();
+        }
+        else if (choice == 3) {
+            editMenuItem();
+        }
+        else if (choice == 4) {
+            removeMenuItem();
+        }
+        else if (choice == 0) {
+            cout << "Returning to the main menu...\n";
+            return;
+        }
+        else {
+            cout << "Invalid choice. Please enter 1, 2, 3, 4, or 0.\n";
         }
     }
+}
 
     void run() {
         cout << "Welcome to the Campus Coffee Shop Ordering System!\\n";
