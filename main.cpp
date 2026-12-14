@@ -260,14 +260,31 @@ public:
     }
 
     void baristaMenu() {
+        cout << "\nWelcome to the Barista Order Station!\n";
+        cout << "Here you can manage incoming customer orders.\n";
+        
         while (true) {
-            cout << "\\n--- BARISTA ---\\n1. View order queue\\n2. Mark order completed\\n0. Return\\n";
+            cout << "\n--- BARISTA MENU ---\n";
+            cout << "1. View pending and completed orders\n";
+            cout << "2. Mark an order as completed\n";
+            cout << "0. Return to main menu\n";
+            
             int choice;
             if (!readInteger("Choose an option: ", choice)) continue;
-            if (choice == 1) viewOrders();
-            else if (choice == 2) completeOrder();
-            else if (choice == 0) return;
-            else cout << "Invalid choice. Enter 1, 2, or 0.\\n";
+            
+            if (choice == 1) {
+                viewOrders();
+            }
+            else if (choice == 2) {
+                completeOrder();
+            }
+            else if (choice == 0) {
+                cout << "Returning to the main menu...\n";
+                return;
+            }
+            else {
+                cout << "Invalid choice. Enter 1, 2, or 0.\n";
+            }
         }
     }
 
